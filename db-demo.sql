@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS producto (
     nombre VARCHAR(120) NOT NULL,
     descripcion VARCHAR(255),
     stock INT NOT NULL,
-    precio FLOAR(53) NOT NULL,
+    precio FLOAT(53) NOT NULL,
     PRIMARY KEY (id),
     UNIQUE KEY uk_producto_sku (sku)
 );
