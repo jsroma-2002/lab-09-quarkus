@@ -43,7 +43,16 @@ public class ProductoResource {
     @Path("/stock-bajo/{umbral}")
     public List<StockProductoResponse> listarStockBajo(@PathParam("umbral") Integer umbral) {
         // Completar el método para listar productos con stock bajo un umbral
-        return null;
+        return productoRepository
+                .listarConStockMenorIgualA(umbral)
+                .stream()
+                .map(producto -> new StockProductoResponse(
+                        producto.getSku(),
+                        producto.getNombre(),
+                        producto.getStock(),
+                        producto.getPrecio()
+                ))
+                .toList();
     }
 
     @GET

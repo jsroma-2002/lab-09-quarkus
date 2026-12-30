@@ -16,6 +16,6 @@ public class ProductoRepository implements PanacheRepository<Producto> {
 
     public List<Producto> listarConStockMenorIgualA(Integer umbral) {
         // completar el código para listar productos con stock menor o igual a un umbral utilizando PanacheRepository
-        return null;
+        return list("stock <= ?1", umbral);
     }
 }
