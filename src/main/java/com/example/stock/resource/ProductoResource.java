@@ -28,8 +28,15 @@ public class ProductoResource {
     @GET
     @Path("/{sku}/stock")
     public StockProductoResponse consultarStockPorSku(@PathParam("sku") String sku) {
-        // Completar el método para consultar el stock de un producto por su SKU
-        return null;
+        Producto producto = productoRepository.buscarPorSku(sku)
+                .orElseThrow(() -> new NotFoundException("Producto no encontrado: " + sku));
+
+        return new StockProductoResponse(
+                producto.getSku(),
+                producto.getNombre(),
+                producto.getStock(),
+                producto.getPrecio()
+        );
     }
 
     @GET
