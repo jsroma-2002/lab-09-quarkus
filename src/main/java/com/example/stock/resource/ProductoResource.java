@@ -45,4 +45,36 @@ public class ProductoResource {
         // Completar el método para listar productos con stock bajo un umbral
         return null;
     }
+
+    @GET
+    @Path("/disponibles")
+    public List<StockProductoResponse> listarProductosDisponibles() {
+        // Lista de productos cuyo stock sea mayor a cero en formato JSON.
+        return productoRepository
+                .list("stock > 0")
+                .stream()
+                .map(producto -> new StockProductoResponse(
+                        producto.getSku(),
+                        producto.getNombre(),
+                        producto.getStock(),
+                        producto.getPrecio()
+                ))
+                .toList();
+    }
+
+    @GET
+    @Path("/agotados")
+    public List<StockProductoResponse> listarProductosAgotados() {
+        // Lista de productos cuyo stock sea igual a cero; si no hay registros, retorna lista vacía.
+        return productoRepository
+                .list("stock = 0")
+                .stream()
+                .map(producto -> new StockProductoResponse(
+                        producto.getSku(),
+                        producto.getNombre(),
+                        producto.getStock(),
+                        producto.getPrecio()
+                ))
+                .toList();
+    }
 }
